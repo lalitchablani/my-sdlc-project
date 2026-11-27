@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment (never commit secrets)
+.env
+.env.local
+
+# Playwright artifacts
+playwright-report/
+blob-report/
+trace/
+test-results/
+*.zip
+
+# TypeScript
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

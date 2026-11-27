@@ -6,15 +6,19 @@ Profile: solo. The process for this profile is in [PROCESS.md](PROCESS.md).
 
 ## Stack
 
-TODO
+TypeScript + Playwright Test (API tests under tests/api/).
 
 ## Commands
 
-TODO: install, build, test, lint, run.
+- `npm install` — install dependencies
+- `npx playwright test` — run API tests
+- `API_TEST_LIVE=1 npx playwright test` — also run live-server example tests
 
 ## Conventions
 
-TODO
+- Server URL and auth token come from env vars (see .env.example); never hardcode URLs or commit secrets.
+- Tests live under tests/api/ with helpers/ (config, auth, api-client), fixtures/ (api fixture), specs/ (tests).
+- Always run the tests before you commit.
 
 ## Boundaries
 

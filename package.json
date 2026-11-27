@@ -1,0 +1,17 @@
+{
+  "name": "my-sdlc-project-api-tests",
+  "version": "1.0.0",
+  "description": "Playwright API test framework with configurable server URL and authentication",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "install:browsers": "playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}
