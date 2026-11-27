@@ -10,6 +10,8 @@ export interface AppConfig {
   baseURL: string;
   apiToken: string | undefined;
   requestTimeoutMs: number;
+  maxRetries: number;
+  retryDelayMs: number;
 }
 
 export function loadConfig(): AppConfig {
@@ -18,5 +20,8 @@ export function loadConfig(): AppConfig {
     apiToken: process.env.API_AUTH_TOKEN,
     requestTimeoutMs:
       parseInt(process.env.API_REQUEST_TIMEOUT_MS ?? '30000', 10) || 30000,
+    maxRetries: parseInt(process.env.API_REQUEST_MAX_RETRIES ?? '2', 10) || 2,
+    retryDelayMs:
+      parseInt(process.env.API_REQUEST_RETRY_DELAY_MS ?? '1000', 10) || 1000,
   };
 }

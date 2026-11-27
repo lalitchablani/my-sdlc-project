@@ -26,6 +26,24 @@ A Playwright Test framework for exercising HTTP API calls against a configurable
 5. Given a test needs a custom header, when it uses the API client, then it can merge extra headers per-request.
 6. Given CI runs the framework, when `npm test` is invoked, then tests execute and exit with a non-zero code on failure.
 
+## Failure modes in the contract (2.15)
+For every request the client makes, the documented failure behaviour is:
+
+| Failure mode | Signal | Retryable? | Expected test action |
+| --- | --- | --- | --- |
+| Connection refused / DNS failure | `ECONNREFUSED` / `ENOTFOUND` thrown | No | Assert the error is thrown; do not treat as a 2xx. |
+| Timeout | Request exceeds `API_REQUEST_TIMEOUT_MS` | No | Assert the error is thrown; surface in CI logs. |
+| 401 Unauthorized | HTTP 401 | No | Assert status; check `API_AUTH_TOKEN` is set and valid. |
+| 403 Forbidden | HTTP 403 | No | Assert status; token lacks permission. |
+| 429 Too Many Requests | HTTP 429 | Yes (with backoff) | Retry after `Retry-After` or fixed backoff. |
+| 500 Internal Server Error | HTTP 500 | Yes | Retry once, then assert. |
+| 502/503 Bad Gateway / Unavailable | HTTP 502/503 | Yes | Retry once, then assert. |
+| Non-JSON body | `content-type` lacks `application/json` | No | `api.json()` returns `undefined`; assert on status/text instead. |
+
+The client logs every request and failure as a structured event with correlation ID,
+method, URL, status, duration and error message. Authorization headers are redacted
+(5.10) so tokens never appear in logs.
+
 ## Decisions (decision sheet)
 | Decision | Choice | Who | Why | Register id |
 | --- | --- | --- | --- | --- |

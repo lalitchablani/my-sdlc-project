@@ -55,3 +55,37 @@ test('resolveAuth returns empty object when no token is provided', () => {
 test('resolveAuth picks the bearer scheme by default', () => {
   expect(resolveAuth({ token: 'tok' })).toEqual({ Authorization: 'Bearer tok' });
 });
+
+test('config reads maxRetries from env with default 2', () => {
+  const orig = process.env.API_REQUEST_MAX_RETRIES;
+  process.env.API_REQUEST_MAX_RETRIES = '5';
+  const cfg = loadConfig();
+  expect(cfg.maxRetries).toBe(5);
+  if (orig !== undefined) process.env.API_REQUEST_MAX_RETRIES = orig;
+  else delete process.env.API_REQUEST_MAX_RETRIES;
+});
+
+test('config falls back to maxRetries 2 when unset', () => {
+  const orig = process.env.API_REQUEST_MAX_RETRIES;
+  delete process.env.API_REQUEST_MAX_RETRIES;
+  const cfg = loadConfig();
+  expect(cfg.maxRetries).toBe(2);
+  if (orig !== undefined) process.env.API_REQUEST_MAX_RETRIES = orig;
+});
+
+test('config reads retryDelayMs from env with default 1000', () => {
+  const orig = process.env.API_REQUEST_RETRY_DELAY_MS;
+  process.env.API_REQUEST_RETRY_DELAY_MS = '2000';
+  const cfg = loadConfig();
+  expect(cfg.retryDelayMs).toBe(2000);
+  if (orig !== undefined) process.env.API_REQUEST_RETRY_DELAY_MS = orig;
+  else delete process.env.API_REQUEST_RETRY_DELAY_MS;
+});
+
+test('config falls back to retryDelayMs 1000 when unset', () => {
+  const orig = process.env.API_REQUEST_RETRY_DELAY_MS;
+  delete process.env.API_REQUEST_RETRY_DELAY_MS;
+  const cfg = loadConfig();
+  expect(cfg.retryDelayMs).toBe(1000);
+  if (orig !== undefined) process.env.API_REQUEST_RETRY_DELAY_MS = orig;
+});
