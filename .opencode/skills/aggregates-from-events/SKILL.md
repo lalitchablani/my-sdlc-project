@@ -1,0 +1,59 @@
+---
+name: aggregates-from-events
+description: "Use when modelling state changes with business rules (e.g. task assignment, status transitions). Amalgamated skill for principle 2.18 (Design and architecture)."
+license: MIT
+metadata:
+  source: "skills/2.18-aggregates-from-events/SKILL.md"
+  principles: "2.18"
+  principle: "2.18 Derive aggregates from events and commands"
+  category: design-and-architecture
+  status: "draft, untested"
+---
+<!-- Installed from ai-sdlc-loop skills/2.18-aggregates-from-events/SKILL.md at 83a5d656cc7f by scripts/new-project.sh, adapted for OpenCode (front matter, links and command names). Licence: MIT, see the project's LICENSE. -->
+
+# 2.18 Aggregates from events
+
+Principle 2.18 (Design and architecture / Domain modelling): Derive aggregates from events and commands
+
+## When to use
+
+Modelling state changes with business rules (e.g. task assignment, status transitions).
+
+## Producer: dos and don'ts
+
+Do:
+- List domain events and the commands that cause them
+- Group by the invariant that must hold together; that is the aggregate
+- Change one aggregate per transaction
+
+Don't:
+- Design tables first and call them aggregates
+- Make huge aggregates that lock everything
+
+## Steps
+
+1. Event-storm briefly
+2. Find invariants
+3. Draw aggregate boundaries
+4. Reviewer tests invariants under concurrency
+
+## Adversarial reviewer (fresh context, tries to prove the work fails)
+
+- Find an invariant enforced outside its aggregate
+- Find a transaction spanning two aggregates
+- Default verdict is FAIL until evidence shows otherwise; report findings to a file with P0-P3 severity.
+
+## How the source skills compare
+
+ForceInjection ddd-discover/ddd-aggregates/ddd-domain-interactions and Vernon's IDDD (ciembor): derive aggregates from events and commands, guard invariants inside the aggregate. Amalgam: a quick event list, then aggregates sized to invariants.
+
+## Sources
+
+The licence-clean source files are listed with their licences and pinned links in SOURCES.md. Text here is written in our own words and released under MIT (see SOURCES.md for the sources it was adapted from).
+
+## Test plan
+
+- Test app: App B (CRUD web app with auth)
+- Phase: Design
+- Test order: slot 60
+- Record results in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/data/scorecard.json (criteria in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/README.md)

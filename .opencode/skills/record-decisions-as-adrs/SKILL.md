@@ -1,0 +1,60 @@
+---
+name: record-decisions-as-adrs
+description: "Use when choosing a database, framework, auth approach, API style or anything costly to reverse. Amalgamated skill for principle 2.6 (Design and architecture)."
+license: MIT
+metadata:
+  source: "skills/2.6-record-decisions-as-adrs/SKILL.md"
+  principles: "2.6"
+  principle: "2.6 Record significant decisions as ADRs"
+  category: design-and-architecture
+  status: "draft, untested"
+---
+<!-- Installed from ai-sdlc-loop skills/2.6-record-decisions-as-adrs/SKILL.md at 83a5d656cc7f by scripts/new-project.sh, adapted for OpenCode (front matter, links and command names). Licence: MIT, see the project's LICENSE. -->
+
+# 2.6 Record decisions as adrs
+
+Principle 2.6 (Design and architecture): Record significant decisions as ADRs
+
+## When to use
+
+Choosing a database, framework, auth approach, API style or anything costly to reverse.
+
+## Producer: dos and don'ts
+
+Do:
+- Write docs/adr/NNNN-title.md: context, decision, alternatives, consequences
+- Keep it under a page
+- Link the ADR from code or spec where the decision bites
+- Supersede rather than edit old ADRs
+
+Don't:
+- Write ADRs for trivial choices
+- Leave decisions only in chat or commit messages
+
+## Steps
+
+1. Detect a significant decision
+2. Draft the ADR
+3. Reviewer checks alternatives were real
+4. Commit with the change
+
+## Adversarial reviewer (fresh context, tries to prove the work fails)
+
+- Find a costly decision in the diff with no ADR
+- Find an ADR whose alternatives are straw men
+- Default verdict is FAIL until evidence shows otherwise; report findings to a file with P0-P3 severity.
+
+## How the source skills compare
+
+Addy documentation-and-adrs, wshobson architecture-decision-records and Pocock improve-codebase-architecture/domain-modeling all record significant decisions; Addy adds detecting stale docs. Amalgam: a short ADR per irreversible or costly decision, written by the agent that made it.
+
+## Sources
+
+The licence-clean source files are listed with their licences and pinned links in SOURCES.md. Text here is written in our own words and released under MIT (see SOURCES.md for the sources it was adapted from).
+
+## Test plan
+
+- Test app: App B (CRUD web app with auth)
+- Phase: Design
+- Test order: slot 49
+- Record results in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/data/scorecard.json (criteria in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/README.md)

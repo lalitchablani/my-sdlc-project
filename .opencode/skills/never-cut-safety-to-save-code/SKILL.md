@@ -1,0 +1,58 @@
+---
+name: never-cut-safety-to-save-code
+description: "Use when any simplification or minimalism pass. Amalgamated skill for principle 3.13 (Code craft)."
+license: MIT
+metadata:
+  source: "skills/3.13-never-cut-safety-to-save-code/SKILL.md"
+  principles: "3.13"
+  principle: "3.13 Never cut boundary validation, data-loss handling or security to save code"
+  category: code-craft
+  status: "draft, untested"
+---
+<!-- Installed from ai-sdlc-loop skills/3.13-never-cut-safety-to-save-code/SKILL.md at 83a5d656cc7f by scripts/new-project.sh, adapted for OpenCode (front matter, links and command names). Licence: MIT, see the project's LICENSE. -->
+
+# 3.13 Never cut safety to save code
+
+Principle 3.13 (Code craft): Never cut boundary validation, data-loss handling or security to save code
+
+## When to use
+
+Any simplification or minimalism pass.
+
+## Producer: dos and don'ts
+
+Do:
+- Keep boundary validation, error handling that prevents data loss, security checks and accessibility
+- Treat removing any of these as a must-fix finding
+
+Don't:
+- Delete validation or error handling to make code shorter
+- Swallow errors to simplify flow
+
+## Steps
+
+1. Simplify
+2. Diff for removed checks
+3. Restore any removed safety code
+4. Reviewer audits the diff for removed guards
+
+## Adversarial reviewer (fresh context, tries to prove the work fails)
+
+- Find a removed validation, catch or auth check
+- Find an error swallowed silently
+- Default verdict is FAIL until evidence shows otherwise; report findings to a file with P0-P3 severity.
+
+## How the source skills compare
+
+ponytail's 'never cut' list (validation at trust boundaries, data-loss handling, security, accessibility) and ponytail-audit's must-fix tier. The guard-rail that keeps 3.1 and 3.12 from going too far.
+
+## Sources
+
+The licence-clean source files are listed with their licences and pinned links in SOURCES.md. Text here is written in our own words and released under MIT (see SOURCES.md for the sources it was adapted from).
+
+## Test plan
+
+- Test app: App B (CRUD web app with auth)
+- Phase: Build
+- Test order: slot 62
+- Record results in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/data/scorecard.json (criteria in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/README.md)

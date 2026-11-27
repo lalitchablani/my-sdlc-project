@@ -1,0 +1,57 @@
+---
+description: "Design the modules, contracts and decisions the plan needs. Runs the Design loop with fresh-context producers and adversarial reviewers."
+agent: coordinator
+subagent: false
+---
+<!-- Installed from ai-sdlc-loop commands/design.md at 83a5d656cc7f by scripts/new-project.sh, adapted for OpenCode (front matter, links and command names). Licence: MIT, see the project's LICENSE. -->
+
+# /sdlc-design
+
+Design the modules, contracts and decisions the plan needs.
+
+For the coordinator. The human gives this command to the [coordinator](../agents/coordinator.md) only; the coordinator runs the loop on its own and reports at the end of the cycle.
+
+Task: $ARGUMENTS
+
+## Register
+
+The shared surface register is where this run's agents write their assumptions, open questions and blockers, as register-request blocks. If the arguments above contain `--register <path>`, use that path and take the flag out of the task. Otherwise use the default, `.ai-sdlc/register.jsonl`. Put the path in every brief. Treat the register as your inbox and pull it proactively, and write the register-request block of any agent that cannot write to it out verbatim, as the [coordinator](../agents/coordinator.md) file says; its format is in [agents/README.md#the-shared-surface-register](../../.ai-sdlc/agents.md#the-shared-surface-register).
+
+## Loop
+
+Phases, in order: Design.
+
+For each phase that runs:
+
+1. Pick, from the phase's skills below, only the ones that apply to the task (1.8, 8.1). Write the brief to a file: the task, the acceptance criteria, the files to read, the skill IDs that apply, the register path, and where to write the output and the review.
+2. Start the phase's producer in a fresh context with the brief (8.7).
+3. Start the phase's reviewer in a fresh context with the brief's task and acceptance criteria and the producer's output, not its transcript or reasoning.
+4. On a reviewer FAIL, start a new producer with the brief and the findings file, then a new reviewer. After three FAILs in a row, stop the phase and record it as failed with its findings (5.5).
+5. On PASS, record the output and the review file for the coordinator's end-of-cycle report, and pull the register for the new entries from this phase. Do not ask the human anything here.
+
+## Phases and the skills they load
+
+### Design
+
+Producer: [design-producer](../agents/design-producer.md), which loads each skill's dos and don'ts together. Reviewer: [design-reviewer](../agents/design-reviewer.md), which loads only each skill's adversarial reviewer checks and don'ts.
+
+Skill IDs: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.12, 2.13, 2.14, 2.15, 2.16, 2.17, 2.18, 2.19.
+
+- [2.1 deep-modules](../skills/deep-modules/SKILL.md): Design deep modules: a lot of behaviour behind a small interface
+- [2.2 deliberate-seams](../skills/deliberate-seams/SKILL.md): Choose seams deliberately; the seam is where tests and adapters attach
+- [2.3 framework-out-of-business-logic](../skills/framework-out-of-business-logic/SKILL.md): Keep framework, persistence and vendor details out of business logic, behind adapters
+- [2.4 orchestration-vs-services](../skills/orchestration-vs-services/SKILL.md): Separate orchestration (business rules) from reusable service operations
+- [2.5 abstraction-only-for-benefit](../skills/abstraction-only-for-benefit/SKILL.md): At design time, add a layer, interface or abstraction only when you can name the concrete benefit it brings today
+- [2.6 record-decisions-as-adrs](../skills/record-decisions-as-adrs/SKILL.md): Record significant decisions as ADRs
+- [2.7 design-for-failure](../skills/design-for-failure/SKILL.md): Design for failure: explicit timeouts, bounded retries with backoff, circuit breakers, bulkheads
+- [2.8 bound-everything](../skills/bound-everything/SKILL.md): Bound every queue, cache, pool and result set, and decide what happens when full
+- [2.9 contract-first](../skills/contract-first/SKILL.md): Define the contract first
+- [2.10 one-error-shape](../skills/one-error-shape/SKILL.md): Use one consistent error shape across endpoints
+- [2.12 additive-change-hyrums-law](../skills/additive-change-hyrums-law/SKILL.md): Prefer adding over changing; assume every observable behaviour is depended on (Hyrum's law)
+- [2.13 idempotent-retried-writes](../skills/idempotent-retried-writes/SKILL.md): Make retried writes safe with idempotency keys derived from intent
+- [2.14 simple-by-default-opt-in-complexity](../skills/simple-by-default-opt-in-complexity/SKILL.md): Design the API so the simple case is the default and advanced behaviour is opt-in, not switched on by boolean flags
+- [2.15 failure-modes-in-the-contract](../skills/failure-modes-in-the-contract/SKILL.md): State failure modes, retryability, timeouts and versioning in the contract
+- [2.16 domain-glossary](../skills/domain-glossary/SKILL.md): Keep a glossary of the domain language; one term per concept, used in code and tests
+- [2.17 bounded-contexts](../skills/bounded-contexts/SKILL.md): Split the domain into bounded contexts and map how they relate
+- [2.18 aggregates-from-events](../skills/aggregates-from-events/SKILL.md): Derive aggregates from events and commands
+- [2.19 challenge-terms-with-scenarios](../skills/challenge-terms-with-scenarios/SKILL.md): Challenge terms with edge-case scenarios while designing

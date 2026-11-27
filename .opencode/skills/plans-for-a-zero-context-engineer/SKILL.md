@@ -1,0 +1,64 @@
+---
+name: plans-for-a-zero-context-engineer
+description: "Use when the coordinator hands a task to a fresh implementer agent. Amalgamated skill for principle 1.6 (Plan and specify)."
+license: MIT
+metadata:
+  source: "skills/1.6-plans-for-a-zero-context-engineer/SKILL.md"
+  principles: "1.6"
+  principle: "1.6 Write plans for an engineer who has never seen the codebase: exact files, small tasks"
+  category: plan-and-specify
+  status: "draft, untested"
+---
+<!-- Installed from ai-sdlc-loop skills/1.6-plans-for-a-zero-context-engineer/SKILL.md at 83a5d656cc7f by scripts/new-project.sh, adapted for OpenCode (front matter, links and command names). Licence: MIT, see the project's LICENSE. -->
+
+# 1.6 Plans for a zero context engineer
+
+Principle 1.6 (Plan and specify): Write plans for an engineer who has never seen the codebase: exact files, small tasks
+
+## When to use
+
+When the coordinator hands a task to a fresh implementer agent.
+
+## Producer: dos and don'ts
+
+Do:
+- Name exact file paths, functions and the test file for each step
+- Keep steps 2-5 minutes of work each, with the command that proves it
+- Include the relevant spec excerpt, not the whole spec
+- State conventions the code must match
+- List the locked decisions that apply to each task and carry them in as given
+
+Don't:
+- Write 'implement the feature' with no file paths
+- Assume the implementer knows earlier conversation
+- Bundle unrelated changes into one step
+- Reopen or override a locked decision silently; if a step cannot be written without contradicting one, raise [QUESTION: ...] or [BLOCKER: ...] with the evidence
+
+## Steps
+
+1. Pick the task from tasks.md
+2. Write the step list with paths, tests and commands
+3. Readiness reviewer simulates a zero-context engineer and lists blockers
+4. Fix blockers, then dispatch
+
+## Adversarial reviewer (fresh context, tries to prove the work fails)
+
+- Try to execute step 1 knowing only the plan: what is missing?
+- Locked decisions: compare each step with the answered register entries and the spec's decision sheet; flag any step that contradicts one without a [QUESTION: ...] or [BLOCKER: ...] raised with evidence, as a silent override
+- Find steps with no verification command
+- Default verdict is FAIL until evidence shows otherwise; report findings to a file with P0-P3 severity.
+
+## How the source skills compare
+
+Superpowers writing-plans/executing-plans, spec-kit plan and EGM implementation-readiness agree a plan must be executable by someone who has never seen the code: exact files, small tasks, the test to write, the command to run. This is the core of filling blank-context agents' context in the coordinator model.
+
+## Sources
+
+The licence-clean source files are listed with their licences and pinned links in SOURCES.md. Text here is written in our own words and released under MIT (see SOURCES.md for the sources it was adapted from).
+
+## Test plan
+
+- Test app: App A (CLI tool)
+- Phase: Plan
+- Test order: slot 14
+- Record results in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/data/scorecard.json (criteria in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/README.md)

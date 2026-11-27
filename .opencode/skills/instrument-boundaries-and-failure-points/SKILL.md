@@ -1,0 +1,56 @@
+---
+name: instrument-boundaries-and-failure-points
+description: "Use when adding observability to outbound calls and entry points. Amalgamated skill for principle 5.14 (Debug and observe)."
+license: CC-BY-SA-4.0
+metadata:
+  source: "skills/5.14-instrument-boundaries-and-failure-points/SKILL.md"
+  principles: "5.14"
+  principle: "5.14 Instrument boundaries and failure points: latency, errors, saturation, retries, breaker state"
+  category: debug-and-observe
+  status: "draft, untested"
+---
+<!-- Installed from ai-sdlc-loop skills/5.14-instrument-boundaries-and-failure-points/SKILL.md at 83a5d656cc7f by scripts/new-project.sh, adapted for OpenCode (front matter, links and command names). Licence: CC BY-SA 4.0, see NOTICE.md in this skill folder. -->
+
+# 5.14 Instrument boundaries and failure points
+
+Principle 5.14 (Debug and observe / Observability and logging): Instrument boundaries and failure points: latency, errors, saturation, retries, breaker state
+
+## When to use
+
+Adding observability to outbound calls and entry points.
+
+## Producer: dos and don'ts
+
+Do:
+- Measure latency and errors at every boundary
+- Expose retries, breaker state and pool saturation
+
+Don't:
+- Instrument only the happy path inside functions
+
+## Steps
+
+1. List boundaries
+2. Add metrics/spans
+3. Simulate failure and check signals
+4. Reviewer verifies failure is visible
+
+## Adversarial reviewer (fresh context, tries to prove the work fails)
+
+- Inject a failure: does any signal show it?
+- Default verdict is FAIL until evidence shows otherwise; report findings to a file with P0-P3 severity.
+
+## How the source skills compare
+
+ciembor release-it, Addy observability and dash0 otel-instrumentation: instrument latency, errors, saturation, retries and breaker state at boundaries.
+
+## Sources
+
+The licence-clean source files are listed with their licences and pinned links in SOURCES.md. Text here is written in our own words and released under CC BY-SA 4.0 (see NOTICE.md and LICENSE-CONTENT in this folder).
+
+## Test plan
+
+- Test app: App B (CRUD web app with auth)
+- Phase: Debug
+- Test order: slot 72
+- Record results in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/data/scorecard.json (criteria in https://github.com/mitulamin/ai-sdlc-loop/blob/83a5d656cc7fccba5593f49b54fcb22ba6b03885/README.md)
